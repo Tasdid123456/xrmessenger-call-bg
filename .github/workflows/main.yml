@@ -13,6 +13,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: List project files
+        run: find . -maxdepth 8 -not -path '*/.git*' | sort
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -33,7 +36,7 @@ jobs:
           gradle-version: '8.11.1'
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --stacktrace --no-daemon
+        run: gradle :app:assembleDebug --no-daemon --console=plain
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
